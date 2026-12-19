@@ -34,7 +34,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -122,9 +121,8 @@ public class CredentialsGeneratorApplication implements CommandLineRunner {
                 LOG.error("Could not browse the URL above", e);
             }
         } else {
-            Runtime runtime = Runtime.getRuntime();
             try {
-                runtime.exec("xdg-open " + requestUrl);
+                new ProcessBuilder("xdg-open", requestUrl).start();
             } catch (IOException e) {
                 LOG.error("Could not browse the URL above", e);
             }
@@ -143,7 +141,7 @@ public class CredentialsGeneratorApplication implements CommandLineRunner {
     @Override
     public void run(final String... args) throws IOException, URISyntaxException {
         if (args.length == 1) {
-            Path clientJson = Paths.get(args[0]);
+            Path clientJson = Path.of(args[0]);
             if (Files.isDirectory(clientJson)) {
                 clientJson = clientJson.resolve(CLIENTSECRETS_LOCATION);
             }

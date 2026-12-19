@@ -62,7 +62,6 @@
       <excludes>
         <exclude>net.tirasa.connid:connector-framework</exclude>
         <exclude>net.tirasa.connid:connector-framework-internal</exclude>
-        <exclude>net.tirasa.connid.bundles:net.tirasa.connid.bundles.googleapps</exclude>
       </excludes>
     </dependencySet>
   </dependencySets>
